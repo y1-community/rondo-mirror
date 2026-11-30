@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-25T15:24:39Z",
+  "generated_at": "2026-11-30T15:26:10Z",
   "source_repo": "jarvissax/rondo",
   "source_fallback_repo": "",
   "mirror_repo": "y1-community/rondo-mirror",
@@ -67,6 +67,90 @@
     }
   ],
   "releases": [
+    {
+      "tag": "v4.4.0",
+      "title": "Portable Flashing Package: Rondo 4.4.0",
+      "source_title": "Rondo 4.4.0",
+      "source_url": "https://github.com/jarvissax/rondo/releases/tag/v4.4.0",
+      "source_fallback_url": "",
+      "published_at": "2026-11-30T12:32:08Z",
+      "prerelease": false,
+      "source_notes": "Spotify playlists on YouTube Music, Opus downloads and an artist's albums. An update for the 4.0 firmware:\nSettings \u203a System \u203a Software update, the dashboard or the [update page](https://jarvissax.github.io/rondo/).\nIt works with Rondo server 3.1.0 or newer; YouTube Music Premium's sound and making a Spotify playlist a\nYouTube Music one need Rondo server 3.9.0.\n\n### New\n\n- **YouTube Music downloads are Opus:** a downloaded song is YouTube's own Opus (about 130\u2013160 kbps),\n  as it came, nothing re-encoded, in an `.opus` file with its artist, album, year, track, cover and\n  lyrics, instead of its 128 kbps AAC; a song without Opus is still saved as AAC (`.m4a`). Songs\n  downloaded before stay as they are.\n- **YouTube Music Premium's sound:** with a Premium account's streams (through a server that finds\n  them with that account), songs play and download as Premium's Opus (about 256 kbps), and\n  Premium's AAC (256 kbps) when there's no Opus. Without Premium nothing changes: Rondo stops asking\n  for it after three songs.\n- **Spotify playlists on YouTube Music** (the dashboard's Spotify page): paste a public\n  playlist's link (its first 100 songs), or open a file exported from Spotify for all of them\n  (Exportify's `.csv`, or `Playlist1.json` / `YourLibrary.json` from Spotify's own data download).\n  Rondo finds each song on YouTube Music by its title, artists and length, and an official video when\n  the song isn't there; karaoke, covers, live and instrumental copies don't count. The songs it isn't\n  sure of come first, each with what it found and Skip. Then download them to the card as a playlist,\n  or make them a private playlist in your YouTube Music account (needs Rondo server 3.9.0 signed in\n  with cookies, or direct mode signed in).\n- **Synced Bluetooth volume:** headphones that take their volume from the player (AVRCP 1.4 absolute\n  volume) follow the Y1's wheel, and their own buttons move the Y1's volume: one volume, not two.\n  Headphones without it work as before.\n- **Opus files' tags:** the dashboard's Fill in saves details, covers and lyrics into `.opus` files\n  too, and Now Playing shows the lyrics an `.opus` or `.ogg` file carries.\n- **An artist opens their albums** (Library \u203a Artists and Album artists, and search), as on the iPod:\n  All songs, Shuffle, then the albums, oldest first, each opening its songs in track order\n  ([#9](https://github.com/jarvissax/rondo/issues/9)).\n- **The dashboard's top podcasts go to 200:** the next 50 load as you scroll, and every show in the\n  top list and in a search has its cover.\n\n### Changed\n\n- **The dashboard, rebuilt:** the same pages, look and words, now made with Solid 2 and TypeScript\n  (`native/dashboard/`) instead of one hand-written script. Every page loads, fails and retries the\n  same way, lists update in place instead of being redrawn, and your Rondo sends the page compressed:\n  about a third of the bytes over Wi-Fi, so it opens sooner.\n- **Spotify has its own page** on the dashboard, with its own tile, instead of a section of YouTube.\n- **The dashboard's sidebar scrolls** in a short window, and the song playing stays in view below it.\n- **Fill in's Stop stops at once:** it no longer waits for the album being looked up, which could take\n  minutes on a slow connection.\n",
+      "assets": [
+        {
+          "name": "rom-windows.zip",
+          "source_asset": "rom.zip",
+          "platform": "windows",
+          "model": "Y1",
+          "type": "Type A",
+          "size": 647366536,
+          "sha256": "0239a6c88c850f18ee5ba4ec5569435c6087d61a5d3605496e6ad6cc3603164c",
+          "url": "https://github.com/y1-community/rondo-mirror/releases/download/v4.4.0/rom-windows.zip",
+          "fallback_url": "https://github.com/ryan-specter/rondo-mirror/releases/download/v4.4.0/rom-windows.zip"
+        },
+        {
+          "name": "rom-windows-legacy.zip",
+          "source_asset": "rom.zip",
+          "platform": "windows-legacy",
+          "model": "Y1",
+          "type": "Type A",
+          "size": 532459496,
+          "sha256": "f4ef752470a7a69849b921f1e36d5fc846d8f89142bad521ad6650de97cf7e18",
+          "url": "https://github.com/y1-community/rondo-mirror/releases/download/v4.4.0/rom-windows-legacy.zip",
+          "fallback_url": "https://github.com/ryan-specter/rondo-mirror/releases/download/v4.4.0/rom-windows-legacy.zip"
+        },
+        {
+          "name": "rom-linux.zip",
+          "source_asset": "rom.zip",
+          "platform": "linux",
+          "model": "Y1",
+          "type": "Type A",
+          "size": 768812054,
+          "sha256": "ec54b93eb38fcec4fc8b8752e8f1861b654e83aa83533ab35ffee7dfe6ea5dbb",
+          "url": "https://github.com/y1-community/rondo-mirror/releases/download/v4.4.0/rom-linux.zip",
+          "fallback_url": "https://github.com/ryan-specter/rondo-mirror/releases/download/v4.4.0/rom-linux.zip"
+        },
+        {
+          "name": "rom-linux-arm64.zip",
+          "source_asset": "rom.zip",
+          "platform": "linux-arm64",
+          "model": "Y1",
+          "type": "Type A",
+          "size": 593715124,
+          "sha256": "e8ef5e294fd2f3b7ba1e95c0ffd6a9b955cf1391945f384a0d3e13d9ae4f8611",
+          "url": "https://github.com/y1-community/rondo-mirror/releases/download/v4.4.0/rom-linux-arm64.zip",
+          "fallback_url": "https://github.com/ryan-specter/rondo-mirror/releases/download/v4.4.0/rom-linux-arm64.zip"
+        },
+        {
+          "name": "rom-linux-legacy.zip",
+          "source_asset": "rom.zip",
+          "platform": "linux-legacy",
+          "model": "Y1",
+          "type": "Type A",
+          "size": 530873781,
+          "sha256": "65795e994a9879bca727ec8abb4931a5271bec8cab49544733bbe513675ae961",
+          "url": "https://github.com/y1-community/rondo-mirror/releases/download/v4.4.0/rom-linux-legacy.zip",
+          "fallback_url": "https://github.com/ryan-specter/rondo-mirror/releases/download/v4.4.0/rom-linux-legacy.zip"
+        },
+        {
+          "name": "rom-macos.zip",
+          "source_asset": "rom.zip",
+          "platform": "macos",
+          "model": "Y1",
+          "type": "Type A",
+          "size": 568679991,
+          "sha256": "5f4834c63f15598badf6c8516d7f4953d46a06f1f8056d49f8d2786925d8d638",
+          "url": "https://github.com/y1-community/rondo-mirror/releases/download/v4.4.0/rom-macos.zip",
+          "fallback_url": "https://github.com/ryan-specter/rondo-mirror/releases/download/v4.4.0/rom-macos.zip"
+        }
+      ],
+      "original_assets": [
+        "rom.zip",
+        "rondo-4.4.0.rondo",
+        "updater.png"
+      ],
+      "stats_url": "https://github.com/y1-community/rondo-mirror/releases/download/v4.4.0/stats.txt"
+    },
     {
       "tag": "v4.3.0",
       "title": "Portable Flashing Package: Rondo 4.3.0",
