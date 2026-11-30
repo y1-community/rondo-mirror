@@ -272,8 +272,10 @@ with the wheel.
   shuffles and deletes it, and doesn't edit it: deleting it asks whether its songs go too (not
   those another downloaded playlist has, or that you downloaded by themselves).
 - **Downloaded songs** are saved to the card the way the library keeps music, in
-  `Music/YouTube Music/Artist/Album (Year)/01 - Title.m4a`: YouTube's own AAC (nothing re-encoded),
-  with the song's artist, album, year, track number, cover and lyrics (timed where LRCLIB has them)
+  `Music/YouTube Music/Artist/Album (Year)/01 - Title.opus`: YouTube's own Opus as it came, nothing
+  re-encoded (about 130–160 kbps; about 256 kbps for YouTube Music Premium, see
+  [the server's YouTube account](server.md#your-youtube-account-optional)), or its AAC (`.m4a`) for a
+  song without Opus. Songs downloaded before 4.4 stay `.m4a`. Each has the song's artist, album, year, track number, cover and lyrics (timed where LRCLIB has them)
   in its tags. **YouTube Music › Home › Downloads** lists the downloaded playlists, the songs on
   their way and those on the card, also with no connection: center plays a song from the card,
   hold center deletes one (from the playlists it's in too). Library › Music has them too, and
@@ -284,8 +286,9 @@ with the wheel.
   the Y1, and what came is saved on the card as it comes. They wait by themselves, and go on when
   they can, while Wi-Fi is off, while the card is the computer's (USB drive) and when the card is
   full; the rows say why.
-- Songs stream as YouTube's Opus, or its AAC where a song has no Opus; Now Playing says which
-  ("Streaming · Opus").
+- Songs stream as the best YouTube has for the account: YouTube Music Premium's Opus (about
+  256 kbps), else YouTube's Opus (about 130–160 kbps), or its AAC (128 kbps) where a song has no
+  Opus. Now Playing says which ("Streaming · Opus").
 - Videos play at the quality set in **Settings › YouTube › Video quality** (Auto picks up to
   360p, the screen's size; up to 720p works). A video without that height plays the next one down.
 - **Hold center on a video** to download it to the card (720p, 480p or 360p) with its subtitles, to
@@ -524,6 +527,10 @@ Under **Every output**:
 - **Amplifier:** the Y1's own amplifier, Standard as it ships, or +2, +4 or +6 dB louder for
   headphones and the speaker; the loudest steps add some hiss.
 - **Volume limit:** the loudest step the wheel goes to, on every output (No limit as it ships).
+
+**Bluetooth headphones with synced volume** (AVRCP 1.4 absolute volume, which most recent
+headphones have) keep one volume: the wheel sets the headphones' own volume, and their buttons move
+the Y1's volume bar. Headphones without it work as before, the Y1's volume on top of theirs.
 
 ## Apple's emoji, from your own Mac
 

@@ -88,7 +88,7 @@ adds YouTube Music's own home and history), or use it without an account. YouTub
 in your language.
 
 **Download** to the card, to play with no connection: songs, whole albums and playlists from
-YouTube Music (tagged AAC files with their covers and lyrics; a downloaded playlist shows in Library
+YouTube Music (YouTube's own Opus, tagged with their covers and lyrics; a downloaded playlist shows in Library
 and can be brought up to date), videos at the quality you pick with their subtitles, and podcast
 episodes. Downloads pause and resume, carry on after a restart, and wait by themselves while Wi-Fi
 is off, or the card is full or on a computer. If you'd rather
@@ -176,7 +176,8 @@ Open **Settings › Dashboard** on the Y1, then the address it shows on your pho
 From there you can upload music, videos, photos and audiobooks, manage the files on the card, make
 playlists and smart playlists, follow podcasts (and import or export them as OPML), control what's
 playing, change the theme, the sound and every
-other setting, download a video, a song or a playlist from its YouTube link, set the sleep timer,
+other setting, download a video, a song or a playlist from its YouTube link, bring a Spotify
+playlist over (found on YouTube Music, then downloaded or added to your account), set the sleep timer,
 manage Wi-Fi, Bluetooth, YouTube and the radio, and shut down, restart or update
 the Y1. It runs on the Y1 itself, over your Wi-Fi.
 
@@ -282,7 +283,7 @@ do.
 
 | Folder | What's in it |
 | --- | --- |
-| `native/` | Rondo itself: the program the firmware runs (C++ with the NDK, its own GLES2 UI, FFmpeg), with its YouTube client in `native/direct/` and the dashboard's page in `native/assets/dashboard/` |
+| `native/` | Rondo itself: the program the firmware runs (C++ with the NDK, its own GLES2 UI, FFmpeg), with its YouTube client in `native/direct/` and the dashboard's page in `native/dashboard/` (Solid, TypeScript, Vite) |
 | `firmware/` | The script that builds the firmware (`rom.zip`) from the community's base ROM, and Rondo's start script |
 | `server/` | The optional Rondo server (Node 22, TypeScript, Fastify) |
 | `infra/` | Docker and Caddy files for running the server |

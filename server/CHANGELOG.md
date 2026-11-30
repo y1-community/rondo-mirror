@@ -4,6 +4,21 @@ The server's releases, newest first (tags `server-v<version>`, on the
 [releases page](https://github.com/jarvissax/rondo/releases)). Until 3.0.1 the server shared Rondo's
 version, and its changes are in Rondo's [CHANGELOG.md](../CHANGELOG.md).
 
+## 3.10.0 (November 30, 2026)
+
+- **720p for 60 fps videos:** `/s/<id>/298`, the 720p a video made at 60 frames a second has instead
+  of 136 (H.264, 60 fps). Not in the MPD. Rondo doesn't ask for it after all: the Y1 shows about 3 of
+  its pictures a second, so a 60 fps video plays its 480p (30 fps) there.
+
+## 3.9.0 (November 30, 2026)
+
+- **A new playlist in the YouTube Music account:** `POST /music/playlists {title, ids}` makes a private
+  playlist of those songs (up to 5000) and answers its `id`, for Rondo 4.4's Spotify import. Needs
+  cookies.txt (503 `no_cookies` without it; the code sign-in can't make one).
+- **YouTube Music Premium's streams:** `/resolve` and `/s/` give Premium's Opus (774) and AAC (141),
+  about 256 kb/s, when yt-dlp finds them (a Premium account's cookies, `YTDLP_USE_COOKIES=1`), for
+  Rondo 4.4, which plays and downloads them first. New formats only: an older Rondo never asks.
+
 ## 3.8.1 (November 25, 2026)
 
 - **How far a video was watched, with the code sign-in too:** home, subscriptions and history come

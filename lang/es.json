@@ -412,6 +412,7 @@
     "library.added": "Añadido",
     "library.albumArtists": "Artistas del álbum",
     "library.albums": "Álbumes",
+    "library.allSongs": "Todas las canciones",
     "library.allVideos": "Todos los videos",
     "library.artists": "Artistas",
     "library.browse": "Explorar",
@@ -454,6 +455,7 @@
     "library.noVideosHere": "No hay videos aquí",
     "library.nothingMatches": "Nada en la tarjeta coincide",
     "library.organizeNote": "Carpetas por artista y álbum, como espera Jellyfin",
+    "library.otherSongs": "Otras canciones",
     "library.readingTags": "leyendo…",
     "library.recentlyAdded": "Añadidos recientemente",
     "library.recentlyPlayed": "Reproducidos recientemente",
@@ -482,6 +484,10 @@
       "other": "{count} canciones"
     },
     "library.songsJump": "{count} canciones · Sig./Ant. saltan A–Z",
+    "library.songsLength": {
+      "one": "{count} canción · {length}",
+      "other": "{count} canciones · {length}"
+    },
     "library.theCard": "La tarjeta",
     "library.topRated": "Mejor valoradas",
     "library.unknownArtist": "Artista desconocido",
@@ -1679,7 +1685,17 @@
     "rss.country.za": "Sudáfrica",
     "rss.country.zm": "Zambia",
     "rss.country.zw": "Zimbabue",
-    "rss.settings": "Ajustes de podcasts"
+    "rss.settings": "Ajustes de podcasts",
+    "downloads.importAgain": "Para actualizarla, impórtala otra vez desde el panel",
+    "spotify.couldntAdd": "No se pudo crear la playlist (HTTP {status})",
+    "spotify.empty": "Esa playlist no tiene canciones",
+    "spotify.needsCookies": "Primero inicia sesión en YouTube Music en el servidor Rondo",
+    "spotify.needsNewerServer": "El servidor Rondo es demasiado antiguo para esto. Actualízalo primero",
+    "spotify.noConnection": "Sin conexión",
+    "spotify.nonePicked": "No hay canciones elegidas",
+    "spotify.notALink": "Eso no es el enlace de una playlist de Spotify",
+    "spotify.notFound": "Spotify no tiene esa playlist, o es privada",
+    "spotify.unreadable": "No se pudo leer la página de Spotify"
   },
   "dashboard": {
     "albums.coverFlow": "Cover Flow: las flechas recorren los álbumes",
@@ -2651,7 +2667,7 @@
     "sound.noModel": "No hay ningún modelo con ese nombre.",
     "sound.output": "Salida",
     "sound.outputPlaying": "{name} · sonando",
-    "sound.outputSub": "La salida en la que suena la música ahora está marcada como “sonando”. Los cambios en otra se aplican cuando suena.",
+    "sound.outputSub": "De cuál cambias el sonido. Los auriculares con cable y los dispositivos Bluetooth vinculados aparecen aunque no estén conectados; la salida en la que suena la música ahora está marcada como “sonando”.",
     "sound.presetLabel": "Preajuste del ecualizador",
     "sound.presetName": "Ponle nombre a este preajuste",
     "sound.presetNameText": "Se guarda con los preajustes, para todas las salidas.",
@@ -2822,6 +2838,7 @@
     "rss.nothingCharts": "Apple no tiene una lista para esto.",
     "rss.downloadingPct": "{pct} %",
     "rss.onCard": "En tarjeta",
+    "rss.loadingMore": "Cargando más programas…",
     "rss.newCount": {
       "one": "{count} nuevo",
       "other": "{count} nuevos"
@@ -2915,7 +2932,48 @@
     "rss.genre.sports": "Deportes",
     "rss.genre.technology": "Tecnología",
     "rss.genre.trueCrime": "Crímenes reales",
-    "rss.genre.tv": "Cine y televisión"
+    "rss.genre.tv": "Cine y televisión",
+    "spotify.addToYouTube": "Añadir a YouTube Music",
+    "spotify.added": "{name} está en tu biblioteca de YouTube Music",
+    "spotify.adding": "Creando la playlist…",
+    "spotify.check": "Revisa estas",
+    "spotify.checkHelp": "No es seguro que sea la misma canción: elige la correcta, u Omitir.",
+    "spotify.choose": "¿Qué playlist?",
+    "spotify.chooseText": {
+      "one": "Ese archivo tiene {count} playlist.",
+      "other": "Ese archivo tiene {count} playlists."
+    },
+    "spotify.couldntLoad": "No se pudo cargar la importación: {reason}",
+    "spotify.couldntLook": "No se pudo buscar (sin conexión)",
+    "spotify.couldntRead": "No se pudo leer ese archivo",
+    "spotify.download": "Descargar a la tarjeta",
+    "spotify.downloading": "Descargando {name} a la tarjeta",
+    "spotify.downloadsWhere": "Su progreso está en {link}.",
+    "spotify.find": "Buscar canciones",
+    "spotify.found": "Encontradas",
+    "spotify.help": "Una playlist de Spotify, encontrada en YouTube Music. Pega el enlace de una playlist pública para sus primeras 100 canciones, o abre un archivo exportado de Spotify para todas. Luego descarga las canciones a la tarjeta como una playlist, o conviértelas en una playlist de tu cuenta de YouTube Music.",
+    "spotify.likedSongs": "Canciones que te gustan",
+    "spotify.limited": "La página de Spotify da las primeras 100 canciones de una playlist. Para todas, abre un archivo exportado de Spotify.",
+    "spotify.linkLabel": "El enlace de una playlist de Spotify",
+    "spotify.looking": "Buscando en YouTube Music · {done} de {total}",
+    "spotify.missing": "No encontradas",
+    "spotify.noSongs": "Ese archivo no tiene canciones que Rondo pueda leer",
+    "spotify.notOnYouTube": "No está en YouTube Music",
+    "spotify.openFile": "Abrir un archivo",
+    "spotify.openIt": "Abrirla en YouTube Music",
+    "spotify.pickFor": "La canción para {name}",
+    "spotify.picked": {
+      "one": "{picked} de {count} canción elegida",
+      "other": "{picked} de {count} canciones elegidas"
+    },
+    "spotify.placeholder": "open.spotify.com/playlist/…",
+    "spotify.skip": "Omitir",
+    "spotify.songCount": {
+      "one": "{count} canción",
+      "other": "{count} canciones"
+    },
+    "spotify.startOver": "Empezar de nuevo",
+    "spotify.video": "Vídeo"
   },
   "admin": {
     "account.changePassword": "Cambiar contraseña",

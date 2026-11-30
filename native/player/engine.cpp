@@ -96,13 +96,20 @@ struct Marker {  // where in the stream a track begins (pos -1: the queue's end)
 // 130-160 kb/s VBR, in WebM) and then that AAC (140, 128 kb/s), which a server without Opus (before
 // 2.0.0), a song without it or a stream that doesn't open falls back to; a video's sound: the AAC its
 // picture was timed against in 1.0.x. tryOpus false: three songs in a row had no Opus (an older
-// server), AAC at once. The one place that knows the server's stream paths, so a direct YouTube
-// client can give its own URLs here.
-std::vector<std::string> streamCandidates(const std::string& path, bool video, bool tryOpus) {
+// server), AAC at once. Before them YouTube Music Premium's Opus (774, about 256 kb/s), which only a
+// Premium account's streams have: tryPremium false after three songs in a row without it, until
+// Rondo starts again (a 404 each, quick). The one place that knows the server's stream paths, so a
+// direct YouTube client can give its own URLs here.
+std::vector<std::string> streamCandidates(const std::string& path, bool video, bool tryOpus, bool tryPremium) {
   size_t slash = path.rfind('/');
   std::string base = slash == std::string::npos ? path : path.substr(0, slash + 1);
   if (video || !tryOpus || path.compare(slash + 1, std::string::npos, "140") != 0) return {path};
+  if (tryPremium) return {base + "774", base + "251", path};
   return {base + "251", path};
+}
+bool endsWith(const std::string& s, const char* tail) {
+  size_t n = strlen(tail);
+  return s.size() >= n && s.compare(s.size() - n, n, tail) == 0;
 }
 
 class Engine {
@@ -293,7 +300,8 @@ class Engine {
   Dsp dsp_;                  // Settings › Sound, on what goes out (under mu_, in fill())
   float heardGainDb_ = NAN;  // the ReplayGain of the track heard now
   char heardCodec_[8] = {0};
-  int opusMisses_ = 0;  // streams in a row with no Opus: three, and AAC is asked for at once
+  int opusMisses_ = 0;     // streams in a row with no Opus: three, and AAC is asked for at once
+  int premiumMisses_ = 0;  // with no Premium Opus (774): three, and it isn't asked for again
   // Volume leveling's measurements: as songs play (from their start, to their end), and of the
   // library while the Y1 charges (analyzeLoop, a thread at the lowest priority)
   LoudnessCache loudness_;
@@ -314,10 +322,16 @@ class Engine {
   int16_t buffers_[kBuffers][kBufferFrames * 2];
   int next_ = 0;
   int volume_ = 0, volumeMax_ = 13;  // MediaTek's STREAM_MUSIC has 13 steps (the policy's index max, Nov 7)
+  // Bluetooth headphones with their volume synced (kAbsoluteBt): the A2DP output at the full step, and
+  // absStep_ the headphones' own volume, the step the UI shows and the wheel moves
+  bool absBt_ = false;
+  int absStep_ = 0;
   // Settings › Sound › Volume limit (the iPod's): no step above it, on any output, however it is asked
   // for; kept in <data>/volume-limit so it holds from the first moment after a start
   int volumeLimit_ = 13;
   void setVolumeLimit(int limit);
+  void absoluteBt(bool on);
+  void absoluteStep(int step);
   // Each output's music volume, kept as Android's AudioService kept it (volume_music_speaker and the
   // rest): without Android the policy forgets it at every boot
   std::string volumesFile_;
@@ -843,6 +857,16 @@ void Engine::command(const std::vector<uint8_t>& m) {
       publish();
       break;
     }
+    case kAbsoluteBt:
+    case kAbsoluteStep: {
+      int32_t v = i32at(0);
+      pthread_mutex_unlock(&mu_);
+      if (type == kAbsoluteBt) absoluteBt(v != 0);
+      else absoluteStep(v);
+      pthread_mutex_lock(&mu_);
+      publish();
+      break;
+    }
   }
   // music started: the radio stops (PlayerService.changed in 1.0.x)
   if (playing_ && fm_.active() && type != kFmStart) radio = [this] { fm_.stop(); };
@@ -1030,7 +1054,7 @@ bool Engine::decodeTrack(int pos, int64_t seekMs, uint32_t gen) {
   bool local = path.compare(0, 23, "http://127.0.0.1:47811/") == 0;
   bool streamed = path.compare(0, 3, "/s/") == 0 || local;
   std::vector<std::string> tries{path};
-  if (streamed && !local) tries = streamCandidates(path, video, opusMisses_ < 3);
+  if (streamed && !local) tries = streamCandidates(path, video, opusMisses_ < 3, premiumMisses_ < 3);
   std::unique_ptr<HttpSource> source;
   for (size_t t = 0; t < tries.size() && !ok && gen == gen_; t++) {
     if (t > 0) {  // the one before didn't open: closed, the next tried
@@ -1071,7 +1095,8 @@ bool Engine::decodeTrack(int pos, int64_t seekMs, uint32_t gen) {
           swr_init(swr) == 0)
         ok = true;
     }
-    if (streamed && tries.size() > 1 && t == 0) opusMisses_ = ok ? 0 : opusMisses_ + 1;
+    if (streamed && tries.size() > 1 && endsWith(tries[t], "/774")) premiumMisses_ = ok ? 0 : premiumMisses_ + 1;
+    if (streamed && tries.size() > 1 && endsWith(tries[t], "/251")) opusMisses_ = ok ? 0 : opusMisses_ + 1;
     if (!ok && t + 1 < tries.size()) fprintf(stderr, "rondo-player: %s didn't open: %s next\n", tries[t].c_str(), tries[t + 1].c_str());
   }
   const char* codecName = !ok ? "" : codec->id == AV_CODEC_ID_OPUS ? "Opus" : codec->id == AV_CODEC_ID_AAC ? "AAC" : "";
@@ -1472,9 +1497,17 @@ void Engine::applyFade(int16_t* b, int frames) {
   }
 }
 
+bool isA2dp(audio_devices_t d) {
+  return d & (AUDIO_DEVICE_OUT_BLUETOOTH_A2DP | AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES | AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER);
+}
+
 void Engine::readVolume() {
   using android::AudioSystem;
   audio_devices_t device = volumeDevice();
+  if (absBt_ && !fmOnOutput_ && isA2dp(device)) {  // synced headphones: their own volume
+    volume_ = absStep_;
+    return;
+  }
   int index = 0;
   if (AudioSystem::getStreamVolumeIndex(AUDIO_STREAM_MUSIC, &index, device) == 0) volume_ = index;
 }
@@ -1484,6 +1517,11 @@ void Engine::changeVolume(int delta) {
   audio_devices_t device = volumeDevice();
   readVolume();
   int index = std::max(0, std::min(std::min(volumeMax_, volumeLimit_), volume_ + delta));
+  if (absBt_ && !fmOnOutput_ && isA2dp(device)) {  // synced headphones: the step is theirs (the UI sends it them)
+    volume_ = absStep_ = index;
+    saveVolume(AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, index);
+    return;
+  }
   if (AudioSystem::setStreamVolumeIndex(AUDIO_STREAM_MUSIC, index, device) == 0) {
     volume_ = index;
     if (!fmOnOutput_) saveVolume(device, index);
@@ -1524,6 +1562,34 @@ void Engine::restoreVolumes() {
     if (index >= 0 && index <= volumeMax_)
       AudioSystem::setStreamVolumeIndex(AUDIO_STREAM_MUSIC, std::min(index, volumeLimit_), audio_devices_t(device));
   fclose(f);
+  if (absBt_) AudioSystem::setStreamVolumeIndex(AUDIO_STREAM_MUSIC, volumeMax_, AUDIO_DEVICE_OUT_BLUETOOTH_A2DP);  // synced headphones: whole
+}
+
+// Bluetooth headphones whose volume is synced with the Y1's (AVRCP 1.4 absolute volume: rondo-core asks
+// them, the UI turns this on): the music goes to them whole, and the A2DP step, still the one saved and
+// shown, becomes their own volume, which the UI sends them as it moves. Off: the step on the signal again.
+void Engine::absoluteBt(bool on) {
+  using android::AudioSystem;
+  const audio_devices_t a2dp = AUDIO_DEVICE_OUT_BLUETOOTH_A2DP;
+  if (on && !absBt_) {
+    int index = 0;
+    if (AudioSystem::getStreamVolumeIndex(AUDIO_STREAM_MUSIC, &index, a2dp) != 0) index = 0;
+    absStep_ = std::max(0, std::min(index, volumeLimit_));
+    absBt_ = true;
+    AudioSystem::setStreamVolumeIndex(AUDIO_STREAM_MUSIC, volumeMax_, a2dp);
+  } else if (!on && absBt_) {
+    absBt_ = false;
+    AudioSystem::setStreamVolumeIndex(AUDIO_STREAM_MUSIC, absStep_, a2dp);
+  }
+  readVolume();
+}
+
+// a step the synced headphones' own buttons set (their volume, as a step)
+void Engine::absoluteStep(int step) {
+  if (!absBt_) return;
+  absStep_ = std::max(0, std::min(step, std::min(volumeMax_, volumeLimit_)));
+  saveVolume(AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, absStep_);
+  readVolume();
 }
 
 void Engine::setVolumeLimit(int limit) {
@@ -1534,11 +1600,13 @@ void Engine::setVolumeLimit(int limit) {
                             AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES,
                             AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER}) {
     int index = 0;
+    if (absBt_ && isA2dp(d)) continue;  // synced headphones: the signal stays whole, their own volume comes down below
     if (AudioSystem::getStreamVolumeIndex(AUDIO_STREAM_MUSIC, &index, d) == 0 && index > volumeLimit_) {
       AudioSystem::setStreamVolumeIndex(AUDIO_STREAM_MUSIC, volumeLimit_, d);
       if (!fmOnOutput_) saveVolume(d, volumeLimit_);
     }
   }
+  if (absBt_ && absStep_ > volumeLimit_) absStep_ = volumeLimit_, saveVolume(AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, absStep_);
   if (fmVolume_ > volumeLimit_) fmVolume_ = volumeLimit_;
   if (fmSpeakerVolume_ > volumeLimit_) fmSpeakerVolume_ = volumeLimit_;
   readVolume();

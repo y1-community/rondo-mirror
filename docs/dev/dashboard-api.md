@@ -12,9 +12,11 @@ scripting the Y1.
   pairing code**. The screen stays on while it is open (CPU and Wi-Fi must stay awake to answer);
   leaving the screen stops the server, and so do 15 minutes without a request. Nothing listens
   otherwise.
-- The web files are in `native/assets/dashboard/` (served at `/`; `index.html` stamps `app.js` and
-  `app.css` with the build so a browser fetches new ones), and the bundled font at
-  `/fonts/Roboto-Regular.ttf`. `tools/native/bundle.sh` puts them in Rondo's bundle.
+- The page is built from `native/dashboard/` (Solid, TypeScript, Vite) into `index.html`, `app.js` and
+  `app.css`, served at `/` (`index.html` stamps `app.js` and `app.css` with the build so a browser
+  fetches new ones; `app.js` and `app.css` go out gzipped to a browser that sends
+  `Accept-Encoding: gzip`, from the `.gz` beside them), and the bundled font at
+  `/fonts/Roboto-Regular.ttf`. `tools/native/bundle.sh` builds the page and puts it in Rondo's bundle.
 - The page speaks the Rondo's language: `index.html` comes with `<html lang="<code>">`, and
   `GET /lang/<code>.json` (no session needed) → `{"code", "name", "languages": [{"code", "name"}],
   "strings": {key: text}}`, the `dashboard` section of `lang/<code>.json` with English's text where it
@@ -161,8 +163,25 @@ Jellyfin, Plex and Kodi expect (`native/core/organize.h`).
 - `POST /api/downloads/pause` and `/resume` `{"id"?}` (no id: all of them), `POST /api/downloads/retry`
   `{"id"}` (a failed one waits again), `POST /api/downloads/cancel` `{"id"}`; `DELETE
   /api/downloads?file=<path>` (a video with its subtitles, or a song, out of every playlist too).
-- `POST /api/downloads/playlist?id=<YouTube id>` updates a downloaded playlist; `DELETE
+- `POST /api/downloads/playlist?id=<YouTube id>` updates a downloaded playlist (not an imported one: its id starts with `spotify`); `DELETE
   /api/downloads/playlist?id=<YouTube id>` deletes it (`&songs=1`: its songs too, as above).
+
+### From Spotify (a playlist found on YouTube Music; one import at a time, kept until Rondo stops)
+- `GET /api/spotify` → `{"key", "name", "cover", "limited", "running", "done", "total", "songs": [{"title",
+  "artists", "album", "durationMs", "state": "waiting" | "found" | "unsure" | "missing" | "failed", "pick",
+  "found": [{"id", "kind": "song" | "video", "title", "subtitle", "durationSec", "art"}]}]}`: `pick` is the
+  index in `found` taken (-1: skipped); `art` goes through `/api/thumb`; `limited`: a link's playlist
+  cut at Spotify's 100. `DELETE /api/spotify` ends it (the empty shape back).
+- `POST /api/spotify/link` `{"link"}` (open.spotify.com/playlist/…, spotify:playlist:…): the Rondo reads
+  Spotify's embed page and starts looking (422 with a sentence when it can't: not a link, private or
+  gone, unreadable, no connection). `POST /api/spotify/file` `{"name", "songs": [{"title", "artists",
+  "album"?, "durationMs"?, "isrc"?}]}` (up to 4 MB, 5000 songs): a file the page read. Both → the `GET`
+  shape, `running` until every song was looked for (3 at a time).
+- `POST /api/spotify/pick` `{"song", "pick"}` (`pick` -1 skips it) → `{"ok": true}`.
+- `POST /api/spotify/download` → the `GET /api/downloads` shape: the songs picked queued, and a playlist of
+  them (its id `spotify:<id>` or `spotify-file:<name>`; importing it again updates it).
+- `POST /api/spotify/youtube` → `{"id"}` (the new playlist's YouTube id), through the server's or direct
+  mode's `POST /music/playlists`; 502/504 with a sentence (an older server, no cookies.txt, no connection).
 
 ### Fill in
 The dashboard's Fill in (`native/shell/fill_in.h`): missing song details and lyrics looked up
