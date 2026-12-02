@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-30T15:26:10Z",
+  "generated_at": "2026-12-02T04:30:29Z",
   "source_repo": "jarvissax/rondo",
   "source_fallback_repo": "",
   "mirror_repo": "y1-community/rondo-mirror",
@@ -67,6 +67,90 @@
     }
   ],
   "releases": [
+    {
+      "tag": "v4.4.1",
+      "title": "Portable Flashing Package: Rondo 4.4.1",
+      "source_title": "Rondo 4.4.1",
+      "source_url": "https://github.com/jarvissax/rondo/releases/tag/v4.4.1",
+      "source_fallback_url": "",
+      "published_at": "2026-12-01T12:41:36Z",
+      "prerelease": false,
+      "source_notes": "Whole Spotify playlists and your Spotify account, and podcasts that play again at once after a pause.\nAn update for the 4.0 firmware: Settings \u203a System \u203a Software update, the dashboard or the\n[update page](https://jarvissax.github.io/rondo/). It works with Rondo server 3.1.0 or newer; through\na server, whole playlists and the Spotify account need Rondo server 3.11.0.\n\n### New\n\n- **Whole Spotify playlists:** the dashboard's Spotify page reads every song of a playlist from its\n  link, up to 5000 (a YouTube Music playlist's most), Spotify's own playlists too, instead of the\n  first 100. Rondo reads Spotify the way its web player does, through your Rondo server or by itself\n  in direct mode, so it works without a server too. With an older server it still gets the first 100,\n  and says so.\n- **Your Spotify account** (optional): sign in for your Liked Songs, your private playlists and\n  **Your playlists**, every playlist in your library to pick from. In direct mode, upload a cookies.txt\n  from open.spotify.com on the dashboard (it stays on your Rondo); through a server, sign in on its\n  admin page. Rondo only reads; it never changes anything in the account. Spotify's terms don't allow\n  apps like this one, so use it at your own risk.\n\n### Changed\n\n- **No more files from Spotify:** opening an Exportify `.csv` or Spotify's data download is gone; a\n  playlist's link and the account cover all of it.\n- **Songs are looked for as a playlist's pages come in,** under the playlist's own cover.\n\n### Fixed\n\n- **Play after a pause in a podcast or an audiobook took seconds**\n  ([#11](https://github.com/jarvissax/rondo/issues/11)). Play after a pause goes back a little, and an\n  MP3 opened at a place far into it (that, a saved place, a seek) was read from its start up to there:\n  1.6 s at 40 minutes into an hour, more from the card. It now jumps there at once (0.2 s from Play to\n  sound), streamed episodes too; a variable-bitrate MP3 lands within its own table of contents'\n  precision.\n- **The dashboard's Spotify page showed no progress** while it looked for songs: it only refreshed on\n  the YouTube page.\n- **A dashboard page opened from a link before pairing** stayed empty after pairing.\n",
+      "assets": [
+        {
+          "name": "rom-windows.zip",
+          "source_asset": "rom.zip",
+          "platform": "windows",
+          "model": "Y1",
+          "type": "Type A",
+          "size": 647348748,
+          "sha256": "f407f30076686da10ec4aa87f95002e3ec6ae5b5ace99891d0d9106d10b2fb61",
+          "url": "https://github.com/y1-community/rondo-mirror/releases/download/v4.4.1/rom-windows.zip",
+          "fallback_url": "https://github.com/ryan-specter/rondo-mirror/releases/download/v4.4.1/rom-windows.zip"
+        },
+        {
+          "name": "rom-windows-legacy.zip",
+          "source_asset": "rom.zip",
+          "platform": "windows-legacy",
+          "model": "Y1",
+          "type": "Type A",
+          "size": 532441708,
+          "sha256": "35b5af4504ec77127ca2ac3e2b0477c35a6d02fde4973162b46d8b6f53890058",
+          "url": "https://github.com/y1-community/rondo-mirror/releases/download/v4.4.1/rom-windows-legacy.zip",
+          "fallback_url": "https://github.com/ryan-specter/rondo-mirror/releases/download/v4.4.1/rom-windows-legacy.zip"
+        },
+        {
+          "name": "rom-linux.zip",
+          "source_asset": "rom.zip",
+          "platform": "linux",
+          "model": "Y1",
+          "type": "Type A",
+          "size": 768794266,
+          "sha256": "b671ba7352dac056bb5830084c14ce7585055896c9608302613dd6fdda6fc41c",
+          "url": "https://github.com/y1-community/rondo-mirror/releases/download/v4.4.1/rom-linux.zip",
+          "fallback_url": "https://github.com/ryan-specter/rondo-mirror/releases/download/v4.4.1/rom-linux.zip"
+        },
+        {
+          "name": "rom-linux-arm64.zip",
+          "source_asset": "rom.zip",
+          "platform": "linux-arm64",
+          "model": "Y1",
+          "type": "Type A",
+          "size": 593697336,
+          "sha256": "92ee6ad77fed3a901aebc195609203daecae301cd127274810a112a8919ac9a2",
+          "url": "https://github.com/y1-community/rondo-mirror/releases/download/v4.4.1/rom-linux-arm64.zip",
+          "fallback_url": "https://github.com/ryan-specter/rondo-mirror/releases/download/v4.4.1/rom-linux-arm64.zip"
+        },
+        {
+          "name": "rom-linux-legacy.zip",
+          "source_asset": "rom.zip",
+          "platform": "linux-legacy",
+          "model": "Y1",
+          "type": "Type A",
+          "size": 530855993,
+          "sha256": "b2c45f919c0a2b8c844f27b17ce9e055dceb763c9798697ea374b10f5603a9a6",
+          "url": "https://github.com/y1-community/rondo-mirror/releases/download/v4.4.1/rom-linux-legacy.zip",
+          "fallback_url": "https://github.com/ryan-specter/rondo-mirror/releases/download/v4.4.1/rom-linux-legacy.zip"
+        },
+        {
+          "name": "rom-macos.zip",
+          "source_asset": "rom.zip",
+          "platform": "macos",
+          "model": "Y1",
+          "type": "Type A",
+          "size": 568662205,
+          "sha256": "e15edab6bceae117c8de8187cf7ad5cdfc1f2eb9b1af03a3bec818d86b701210",
+          "url": "https://github.com/y1-community/rondo-mirror/releases/download/v4.4.1/rom-macos.zip",
+          "fallback_url": "https://github.com/ryan-specter/rondo-mirror/releases/download/v4.4.1/rom-macos.zip"
+        }
+      ],
+      "original_assets": [
+        "rom.zip",
+        "rondo-4.4.1.rondo",
+        "updater.png"
+      ],
+      "stats_url": "https://github.com/y1-community/rondo-mirror/releases/download/v4.4.1/stats.txt"
+    },
     {
       "tag": "v4.4.0",
       "title": "Portable Flashing Package: Rondo 4.4.0",
